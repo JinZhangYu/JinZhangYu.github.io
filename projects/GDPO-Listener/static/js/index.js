@@ -88,3 +88,42 @@ document.querySelectorAll("[data-video-carousel]").forEach((carousel) => {
   pageButtons[0].classList.add("is-active");
   pageButtons[0].setAttribute("aria-current", "true");
 });
+
+document.querySelectorAll("[data-copy-target]").forEach((button) => {
+  const target = document.getElementById(button.dataset.copyTarget);
+  const defaultLabel = button.textContent;
+  let resetTimer = null;
+
+  const showLabel = (label) => {
+    button.textContent = label;
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      button.textContent = defaultLabel;
+    }, 1600);
+  };
+
+  const fallbackCopy = (text) => {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.append(textarea);
+    textarea.select();
+    const copied = document.execCommand("copy");
+    textarea.remove();
+    return copied;
+  };
+
+  button.addEventListener("click", () => {
+    const text = target.textContent;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showLabel("Copied"))
+        .catch(() => showLabel(fallbackCopy(text) ? "Copied" : "Copy failed"));
+    } else {
+      showLabel(fallbackCopy(text) ? "Copied" : "Copy failed");
+    }
+  });
+});

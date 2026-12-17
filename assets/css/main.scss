@@ -40,6 +40,14 @@
     "vendor/font-awesome/solid",
     "vendor/font-awesome/brands"
 ;
+/* Halve the right-hand gutter the theme reserves for a TOC sidebar this site does not show,
+   matching the left padding. */
+@media (min-width: 57.8125em) {
+  .page {
+    padding-right: 4.2372881356%;
+  }
+}
+
 /* Custom Publication Item Styles */
 .publication-item {
   display: flex;

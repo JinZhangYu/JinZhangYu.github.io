@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-I am a third-year PhD student (2024 Fall-) in Computer Science at the [University of Southern California, Institute for Creative Technologies](https://ict.usc.edu/), supervised by Prof. [Mohammad Soleymani](https://people.ict.usc.edu/~soleymani/) and Prof. [Andrew (Wei-Wen) Feng](https://scholar.google.com/citations?user=JKWxGfsAAAAJ&hl=en).
+I am a third-year PhD student (2024 Fall-) in Computer Science at the [University of Southern California, Institute for Creative Technologies](https://ict.usc.edu/), supervised by Prof. [Mohammad Soleymani](https://people.ict.usc.edu/~soleymani/) and Prof. [Andrew (Wei-Wen) Feng](https://scholar.google.com/citations?user=JKWxGfsAAAAJ&hl=en). During my PhD, I took a Research Internship at [Meshy AI](https://www.meshy.ai/).
 
 I received my Master’s degree from [University of Southern California, Institute for Creative Technologies](https://ict.usc.edu/). During my Master’s, I took Research Internships at [Motorola Solutions](https://www.motorolasolutions.com/en_us.html) and at [TuSimple](https://www.tusimple.com/). Prior to that, I got my Bachelor degree from [Shanghai Jiao Tong University](https://www.ji.sjtu.edu.cn/).
 
@@ -21,16 +21,19 @@ Publications
 ======
 
 <div class="publication-item">
+  <div style="position: absolute; top: 10px; left: 10px; background: #1f9aad; color: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.15);">
+    ICLR 2027
+  </div>
   <img src="/images/Publications/GDPO_Listener_Architecture.png" alt="GDPO-Listener Thumbnail" class="publication-item-image" style="height: 160px; object-fit: contain; object-position: center;">
   <div class="publication-item-content">
     <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #333;">
-      GDPO-Listener: Expressive Interactive Head Generation via Auto-Regressive Flow Matching and Group reward-Decoupled Policy Optimization
+      GDPO-Listener: Expressive Interactive Head Generation via Auto-Regressive Flow Matching and Group Reward-Decoupled Policy Optimization
     </h3>
     <p style="margin: 0 0 8px 0; font-size: 14px; color: #666;">
       <strong>Zhangyu Jin</strong>, Maksim Siniukov, Deuksin Kwon, Ashutosh Chaubey, Mohammad Soleymani
     </p>
     <p style="margin: 0 0 10px 0; font-style: italic; font-size: 14px; color: #555;">
-      arXiv, 2026.
+      International Conference on Learning Representations (<strong>ICLR</strong>), 2027.
     </p>
     <div>
       <a href="https://arxiv.org/abs/2603.25020" style="background: #28a745; color: white; padding: 4px 8px; text-decoration: none; font-size: 12px; border-radius: 3px; margin-right: 5px;">Paper</a>
@@ -52,7 +55,7 @@ Publications
       <strong>Zhangyu Jin</strong>, Andrew Feng
     </p>
     <p style="margin: 0 0 10px 0; font-style: italic; font-size: 14px; color: #555;">
-      International Conference on 3D Vision (<strong>3DV</strong>), 2026
+      International Conference on 3D Vision (<strong>3DV</strong>), 2026.
     </p>
     <div>
       <a href="https://arxiv.org/abs/2508.18531" style="background: #28a745; color: white; padding: 4px 8px; text-decoration: none; font-size: 12px; border-radius: 3px; margin-right: 5px;">Paper</a>
@@ -75,7 +78,7 @@ Publications
       <strong>Zhangyu Jin</strong>, Andrew Feng, Ankur Chemburkar, Celso M. De Melo
     </p>
     <p style="margin: 0 0 10px 0; font-style: italic; font-size: 14px; color: #555;">
-      IEEE/CVF Winter Conference on Applications of Computer Vision (<strong>WACV</strong>), 2026&nbsp;(<strong>Oral</strong>).
+      IEEE/CVF Winter Conference on Applications of Computer Vision (<strong>WACV</strong>), 2026.
     </p>
     <div>
       <a href="https://arxiv.org/abs/2503.08933" style="background: #28a745; color: white; padding: 4px 8px; text-decoration: none; font-size: 12px; border-radius: 3px; margin-right: 5px;">Paper</a>
