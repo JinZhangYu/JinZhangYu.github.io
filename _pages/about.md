@@ -24,7 +24,7 @@ Publications
   <div style="position: absolute; top: 10px; left: 10px; background: #1f9aad; color: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.15);">
     ICLR 2027
   </div>
-  <img src="/images/Publications/GDPO_Listener_Architecture.png" alt="GDPO-Listener Thumbnail" class="publication-item-image" style="height: 160px; object-fit: contain; object-position: center;">
+  <img src="/images/Publications/GDPO_Listener_Architecture.png" alt="GDPO-Listener Thumbnail" class="publication-item-image publication-item-image--contain">
   <div class="publication-item-content">
     <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #333;">
       GDPO-Listener: Expressive Interactive Head Generation via Auto-Regressive Flow Matching and Group Reward-Decoupled Policy Optimization

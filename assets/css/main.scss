@@ -72,6 +72,13 @@
   flex-grow: 1;
 }
 
+/* Tall figures: fixed height on desktop, full card width on mobile (see media query below). */
+.publication-item-image--contain {
+  height: 160px;
+  object-fit: contain;
+  object-position: center;
+}
+
 @media (max-width: 768px) {
   .publication-item {
     flex-direction: column;
@@ -84,7 +91,11 @@
     margin-right: 0;
     margin-bottom: 15px;
   }
-  
+
+  .publication-item-image--contain {
+    height: auto;
+  }
+
   .publication-item-content {
     width: 100%;
   }
