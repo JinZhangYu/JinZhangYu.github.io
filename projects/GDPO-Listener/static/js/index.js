@@ -127,3 +127,16 @@ document.querySelectorAll("[data-copy-target]").forEach((button) => {
     }
   });
 });
+
+document.querySelectorAll("[data-play-overlay]").forEach((button) => {
+  const frame = button.closest(".video-frame");
+  const video = frame.querySelector("video");
+  const sync = () => frame.classList.toggle("is-playing", !video.paused);
+
+  button.addEventListener("click", () => {
+    video.play().catch(() => {
+      // Playback can still be started from the native controls.
+    });
+  });
+  ["play", "pause", "ended"].forEach((type) => video.addEventListener(type, sync));
+});
