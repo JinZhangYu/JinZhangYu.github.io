@@ -21,6 +21,24 @@ Publications
 ======
 
 <div class="publication-item">
+  <img src="/images/Publications/Horizon4D_Architecture.jpg" alt="Horizon4D Thumbnail" class="publication-item-image publication-item-image--middle">
+  <div class="publication-item-content">
+    <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #333;">
+      Horizon4D: Scaling Text-Driven 4D Mesh Generation with Compact <span style="white-space: nowrap;">Trajectory Voxel Latents</span>
+    </h3>
+    <p style="margin: 0 0 8px 0; font-size: 14px; color: #666;">
+      <strong>Zhangyu Jin</strong>, Chao Li, Xin Tong, Yuanming Hu, Andrew Feng
+    </p>
+    <p style="margin: 0 0 10px 0; font-style: italic; font-size: 14px; color: #555;">
+      arXiv preprint, 2026.
+    </p>
+    <div>
+      <a href="/projects/Horizon4D/" style="background: #1f77d4; color: white; padding: 4px 8px; text-decoration: none; font-size: 12px; border-radius: 3px;">Project</a>
+    </div>
+  </div>
+</div>
+
+<div class="publication-item">
   <div style="position: absolute; top: 10px; left: 10px; background: #1f9aad; color: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.15);">
     ICLR 2027
   </div>
@@ -66,10 +84,10 @@ Publications
 </div>
 
 <div class="publication-item">
-  <div style="position: absolute; top: 10px; left: 10px; background: #1f9aad; color: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); white-space: nowrap;">
-    WACV 2026 Oral
+  <div class="publication-item-media">
+    <div class="publication-badge">WACV 2026 Oral</div>
+    <img src="/images/Publications/PromptGAR_Teaser.png" alt="Paper 3 Thumbnail" class="publication-item-image">
   </div>
-  <img src="/images/Publications/PromptGAR_Teaser.png" alt="Paper 3 Thumbnail" class="publication-item-image">
   <div class="publication-item-content">
     <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #333;">
       PromptGAR: Flexible Promptive Group Activity Recognition
@@ -88,10 +106,10 @@ Publications
 </div>
 
 <div class="publication-item">
-  <div style="position: absolute; top: 10px; left: 10px; background: #1f9aad; color: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.15);">
-    WACV 2026
+  <div class="publication-item-media">
+    <div class="publication-badge">WACV 2026</div>
+    <img src="/images/Publications/Discrete_Facial_Encoding_Teaser.png" alt="Paper 2 Thumbnail" class="publication-item-image">
   </div>
-  <img src="/images/Publications/Discrete_Facial_Encoding_Teaser.png" alt="Paper 2 Thumbnail" class="publication-item-image">
   <div class="publication-item-content">
     <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #333;">
       Discrete Facial Encoding: A Framework for Data-driven Facial Display Discovery

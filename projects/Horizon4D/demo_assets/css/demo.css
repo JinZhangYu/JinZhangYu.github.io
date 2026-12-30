@@ -1,0 +1,259 @@
+/* Supplementary demo page. Self-contained: one local display face, system fonts for the rest, no external requests.
+   Every results section is sized to fit one screen: its video takes the height the viewport leaves after the
+   section's fixed parts (--chrome), and the width follows from the video's aspect ratio. Every results section pages
+   through its examples with the same pair of arrows. */
+@font-face {
+  font-family: "Castoro";
+  src: url("../fonts/Castoro.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #23201a;
+  --ink-soft: #504b40;
+  --muted: #7b766a;
+  --paper: #f9f9f6;
+  --tint: #f1efe8;
+  --card: #ffffff;
+  --rule: rgba(40, 35, 25, 0.13);
+  --night: #1b1914;
+  --cream: #fffaf0;
+  --gold: #a9792f;
+  --gold-light: #e6d5b5;
+  --display: "Castoro", Georgia, "Times New Roman", serif;
+  --text: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(30, 25, 15, 0.05), 0 12px 30px rgba(30, 25, 15, 0.08);
+  --gutter: max(20px, 4vw);
+  --gap: clamp(12px, 1.4vw, 20px);
+  --title-size: clamp(26px, 2.8vw, 38px);
+  --heading-gap: clamp(12px, 1.5vw, 18px);
+  --stripes: repeating-linear-gradient(135deg, #faf9f5 0 12px, #f4f2ec 12px 24px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+body { margin: 0; font-family: var(--text); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--paper); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p, figure { margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--gold-light); color: var(--ink); }
+
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 50; padding: 8px 14px; border-radius: 6px; background: var(--cream); color: var(--ink); }
+.skip-link:focus { left: 8px; }
+
+/* Hero: a short clip behind the title. */
+.hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; justify-content: flex-start; min-height: max(620px, 100svh); overflow: hidden; color: var(--cream);
+  background: radial-gradient(120% 90% at 20% 10%, #3a3122 0%, rgba(58, 49, 34, 0) 60%), radial-gradient(90% 80% at 85% 90%, #24353a 0%, rgba(36, 53, 58, 0) 65%), var(--night); }
+.hero__video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
+.hero.has-video .hero__video { opacity: 1; }
+/* Over the video: no dimming of the picture (a full-screen shade turned a bright clip grey, a halo behind the title
+   looked like a smudge), only a fade towards the bottom, under the title. */
+.hero__shade { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(0deg, rgba(14, 13, 10, 0.72) 0, rgba(14, 13, 10, 0.4) 24%, rgba(14, 13, 10, 0) 48%); }      /* under the title at the lower left */
+.hero:not(.has-video) .hero__shade { background: linear-gradient(180deg, rgba(14, 13, 10, 0.15), rgba(14, 13, 10, 0.55)); }
+.hero__wordmark { font-family: var(--display); font-size: 25px; letter-spacing: -0.03em; }
+.hero__wordmark span { color: var(--gold-light); }
+/* The title sits along the bottom edge at the left, so that the video's subject stays free. */
+.hero__content { flex: none; padding: 120px var(--gutter) clamp(84px, 11svh, 130px) clamp(28px, 8vw, 170px); text-align: left; }
+.hero__name { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(56px, 6.4vw, 108px); line-height: 1.05; letter-spacing: -0.045em; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), 0 8px 44px rgba(0, 0, 0, 0.7); }
+.hero__subtitle { display: block; margin-top: 12px; font-size: clamp(18px, 1.75vw, 30px); font-weight: 400; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; color: rgba(255, 250, 240, 0.95); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 2px 18px rgba(0, 0, 0, 0.75); }
+/* Authors and affiliations: at the lower right, on the same bottom line as the title's last line. The title keeps its
+   width; the credits get what is left and scale with the window so that each row stays on one line. */
+.hero__credits { flex: 0 1 auto; min-width: 0; margin-left: auto; padding: 0 clamp(28px, 8vw, 170px) clamp(84px, 11svh, 130px) 0; text-align: right; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 2px 18px rgba(0, 0, 0, 0.75); }
+.hero__authors { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px clamp(12px, 1.25vw, 24px); font-size: clamp(15px, 1.1vw, 21px); line-height: 1.4; letter-spacing: -0.01em; }
+.hero__authors > span { white-space: nowrap; }
+.hero__authors a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hero__authors sup, .hero__affiliations sup { margin-left: 3px; color: var(--gold-light); font-size: 0.65em; }
+.hero__affiliations { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(16px, 1.5vw, 28px); margin-top: 10px; color: rgba(255, 250, 240, 0.78); font-size: clamp(12px, 0.92vw, 16px); line-height: 1.5; }
+.hero__affiliations > span { white-space: nowrap; }
+.hero__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: clamp(6px, 0.55vw, 10px); margin-top: clamp(14px, 1.15vw, 22px); text-shadow: none; }
+.hero__link { display: inline-flex; align-items: center; gap: clamp(6px, 0.5vw, 9px); min-height: clamp(34px, 2.3vw, 42px); padding: 0 clamp(11px, 1.05vw, 20px); border: 1px solid rgba(230, 213, 181, 0.6); border-radius: 5px; background: rgba(28, 25, 19, 0.55); backdrop-filter: blur(8px); color: var(--cream); font-size: clamp(12.5px, 0.75vw, 14px); font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; transition: background 0.2s ease, border-color 0.2s ease; }
+.hero__link svg { flex: none; width: 1.3em; height: 1.3em; }
+.hero__link:hover { background: #51442d; border-color: #d1b47e; }
+.hero__link--soon { color: #d2c6b2; background: rgba(28, 25, 19, 0.35); border-color: rgba(230, 213, 181, 0.22); }
+.hero__link--soon span { font-size: 0.86em; opacity: 0.8; }
+.hero__scroll { position: absolute; bottom: 27px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; color: #d6c7ad; font-size: 13px; letter-spacing: 0.015em; transition: color 0.2s ease; }
+.hero__scroll:hover { color: #fff5e3; }
+.hero__scroll svg { width: 16px; height: 16px; }
+
+
+/* Section navigation. */
+.nav { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule); background: rgba(249, 249, 246, 0.96); backdrop-filter: blur(16px); }
+.nav__inner { display: flex; justify-content: safe center; gap: clamp(16px, 2.2vw, 34px); max-width: 1400px; margin: 0 auto; padding: 15px var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.nav a { white-space: nowrap; color: var(--ink-soft); font-size: 14px; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+.nav a span { margin-right: 6px; color: #9aa6a5; font-size: 12px; }
+.nav a:hover, .nav a.is-current { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* Sections. */
+.section { padding: clamp(24px, 2.8vw, 38px) 0; border-bottom: 1px solid var(--rule); }
+.section--tinted { background: var(--tint); }
+.container { width: min(1500px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
+.container--figure { width: min(1240px, 100%); }
+/* Results sections use the whole window: their size is set by the viewport's height, not by a column width. */
+.container--wide { width: min(2600px, 100%); padding: 0 max(12px, 1.2vw); }
+.section__heading { max-width: 860px; margin: 0 auto var(--heading-gap); text-align: center; }
+.container--wide .section__heading { max-width: 1200px; }
+/* The overview's one-sentence lead stays on one line: it may use the whole container, side padding included. */
+.container--figure .section__heading { max-width: none; }
+.container--figure .section__lead { margin-inline: calc(-1 * var(--gutter)); }
+/* The section number, set between two hairlines so that a bare number does not float over the title. */
+.section__kicker { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 6px; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 0.13em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.section__kicker::before, .section__kicker::after { content: ""; width: 34px; height: 1px; background: currentColor; opacity: 0.45; }
+.section__title { font-family: var(--display); font-weight: 400; font-size: var(--title-size); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.section__lead { margin-top: 6px; color: var(--ink-soft); font-size: 16px; text-wrap: pretty; }
+
+/* Paper figures. In a row, each figure takes its --share of the width; the frames are equally tall. */
+.figure__frame { display: block; padding: clamp(10px, 1.4vw, 20px); }
+.figure__frame img { display: block; width: 100%; height: auto; }
+.figure__caption { margin-top: 10px; padding: 0 4px; color: var(--ink-soft); font-size: 15px; text-wrap: pretty; }
+.figure__caption b { color: var(--ink); }
+.figure-row { --chrome: 350px; display: flex; align-items: stretch; gap: var(--gap); max-width: max(860px, calc((100svh - var(--chrome)) * 2.55)); margin: 0 auto; }
+.figure-row .figure { flex: var(--share) 1 0; min-width: 0; display: flex; flex-direction: column; }
+.figure-row .figure__frame { flex: 1; display: grid; align-items: center; }
+
+/* A framed video with its labels. */
+.media-frame { overflow: hidden; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.labels__row { display: grid; align-items: center; text-align: center; }
+.labels__row--groups { border-bottom: 1px solid var(--rule); background: #fbfaf7; }
+.labels__cell { min-width: 0; padding: 6px 4px; overflow: hidden; color: var(--ink-soft); font-size: clamp(10px, 1.05vw, 14px); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.labels__row--groups .labels__cell { font-size: clamp(11px, 1.15vw, 15px); }
+.labels__row--groups .labels__cell + .labels__cell { border-left: 1px solid var(--rule); }
+/* Beside the row gutter the names read too close to the frame's top edge: a few pixels lower. */
+.media-frame.has-rows .labels__row--columns .labels__cell { padding: 7px 4px; }
+/* Our method: the one filled chip in a row of plain names. */
+.labels__cell.is-ours .labels__text { display: inline-block; padding: 1px 14px; border-radius: 999px; background: var(--ink); color: var(--cream); letter-spacing: 0.02em; }
+
+.slot { position: relative; width: 100%; background: #ffffff; }
+.slot__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+.slot.is-loaded .slot__video { opacity: 1; }
+.slot__note { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px; border: 1.5px dashed rgba(40, 35, 25, 0.22); border-radius: 8px; background: var(--stripes); text-align: center; }
+.slot.is-loaded .slot__note { display: none; }
+.slot__state { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.slot__path { max-width: 100%; overflow-wrap: anywhere; color: var(--ink); font-family: var(--mono); font-size: clamp(10px, 1vw, 13px); }
+.slot__size { color: var(--muted); font-size: 12px; }
+/* Row names sit in a gutter left of the video; the labels above are inset by the same gutter so columns stay aligned. */
+.media-frame { --row-gutter: 0px; }
+.media-frame.has-rows { --row-gutter: clamp(18px, 2vw, 28px); }
+.media-frame .labels { padding-left: var(--row-gutter); }
+.media-frame__body { display: flex; }
+.media-frame__body .slot { flex: 1; min-width: 0; }
+.row-tags { flex: 0 0 var(--row-gutter); display: flex; flex-direction: column; border-right: 1px solid var(--rule); }
+.row-tags__tag { flex: 1; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); }
+/* "Color" / "Normal" read the same wherever they name a rendering: beside the rows of a comparison, over a card's two tiles. */
+.row-tags__tag, .pager .labels__cell { color: var(--muted); font-size: clamp(9px, 0.85vw, 11px); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.row-tags__tag + .row-tags__tag { border-bottom: 1px solid var(--rule); }
+
+/* The inputs of an example, above its results: the static mesh and the text; example buttons on the right. */
+.inputs { display: flex; align-items: stretch; gap: clamp(10px, 1.4vw, 18px); margin-bottom: 10px; padding: 8px clamp(10px, 1.4vw, 16px); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+.inputs__mesh { flex: none; }                 /* as wide as its picture, or as its label if that is longer */
+.inputs__mesh .inputs__label { white-space: nowrap; }
+.inputs__mesh:not(:only-of-type) { display: flex; flex-direction: column; align-items: center; }   /* several pictures: each centred under its label */
+.inputs__label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; line-height: 1.5; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.inputs__thumb { position: relative; width: clamp(88px, 7.4vw, 108px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: var(--stripes); outline: 1.5px dashed rgba(40, 35, 25, 0.22); outline-offset: -1.5px; }
+.inputs__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--card); opacity: 0; }
+.inputs__thumb.is-loaded { outline: none; }
+.inputs__thumb.is-loaded img { opacity: 1; }
+.inputs__path { position: absolute; inset: 0; display: grid; place-items: center; padding: 4px; overflow-wrap: anywhere; color: var(--muted); font-family: var(--mono); font-size: 8.5px; line-height: 1.3; text-align: center; }
+.inputs__plus { flex: none; align-self: center; padding-top: 18px; color: var(--muted); font-family: var(--display); font-size: 26px; line-height: 1; }
+.inputs__plus--or { color: var(--ink); font-size: clamp(14px, 1.1vw, 18px); }   /* set like the prompt it stands beside */
+.inputs__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+/* At most three lines, so the strip is as tall as its picture whatever the prompt (the full text is its tooltip):
+   a strip that grew with the text would shrink the video, narrow the strip and wrap the text further. */
+.inputs__prompt { margin-block: auto; font-family: var(--display); max-width: 62em; font-size: clamp(14px, 1.1vw, 18px); line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.inputs__prompt:empty { visibility: hidden; }
+.inputs__side { flex: 0 1 auto; max-width: 46%; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px; }
+.inputs__side:empty { display: none; }
+.pill { padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink-soft); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.tabs { display: grid; grid-template-columns: repeat(var(--columns), auto); justify-content: end; gap: 5px; }
+.tabs__tab { min-width: 38px; padding: 4px 9px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink-soft); font-size: 12.5px; font-variant-numeric: tabular-nums; transition: background 0.18s ease, color 0.18s ease; }
+.tabs__tab:hover { border-color: var(--ink-soft); }
+.tabs__tab[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+
+/* Carousel: one comparison at a time. --chrome = everything on screen but the video (navigation, heading, inputs
+   strip, label rows, paddings); --aspect comes from the section's video. */
+.carousel { --chrome: 420px; outline: none; }
+.carousel__stage { --arrow: clamp(34px, 3.4vw, 46px); --stage-gap: clamp(6px, 1vw, 14px); display: flex; align-items: center; justify-content: center; gap: var(--stage-gap); }
+.carousel__main { flex: 1 1 0; min-width: 0; }
+/* --scale (a section's `scale`): the share of the room it could have that a section's media take. */
+.carousel .carousel__main, .viewer .carousel__main { max-width: calc(var(--scale, 1) * min(100% - 2 * var(--arrow) - 2 * var(--stage-gap), max(640px, (100svh - var(--chrome)) * var(--aspect)))); }
+.carousel__arrow { flex: none; display: grid; place-items: center; width: var(--arrow); aspect-ratio: 1; border: 1px solid var(--rule); border-radius: 50%; background: var(--card); box-shadow: 0 2px 8px rgba(30, 25, 15, 0.08); transition: transform 0.18s ease, background 0.18s ease; }
+.carousel__arrow:hover { transform: scale(1.06); background: var(--ink); color: var(--cream); }
+.carousel__arrow svg { width: 46%; height: 46%; }
+.carousel__arrow--prev svg { transform: rotate(180deg); }
+
+/* The controls row under a video or the viewer board: buttons and the timeline.
+   The clip's timeline: one cell per prompt, as wide as the prompt lasts; a thin track in each fills up to the playhead.
+   The whole bar is a scrubber: touch-action off so a finger drags the playhead instead of the page. */
+.segments { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.control-button { flex: none; padding: 3px 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); color: var(--ink-soft); font-size: 13px; line-height: 1.6; transition: border-color 0.18s ease, color 0.18s ease; }
+.control-button:hover { border-color: var(--ink-soft); color: var(--ink); }
+.control-button:disabled { color: var(--muted); border-color: var(--rule); cursor: default; }
+.segments__bar { flex: 1; min-width: 0; display: flex; gap: 4px; cursor: pointer; touch-action: none; user-select: none; }
+.segments__cell { flex: 1 1 0; min-width: 0; height: 28px; display: flex; align-items: center; }
+.segments__track { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) calc(var(--fill, 0) * 100%), rgba(40, 35, 25, 0.16) 0); transition: height 0.15s ease; }
+.segments__bar:not(.is-idle):hover .segments__track { height: 10px; }
+.segments__bar.is-idle { cursor: default; }
+
+/* Pager: our own results, a few cards per page; a page fills one screen like a carousel's video does. */
+.pager { --chrome: 420px; }
+.pager .carousel__main { max-width: calc(var(--scale, 1) * min(100% - 2 * var(--arrow) - 2 * var(--stage-gap), max(700px, (100svh - var(--chrome)) * var(--aspect) * var(--per-page) + (var(--per-page) - 1) * var(--gap)))); }
+/* The page buttons sit on the title's line, at the right end of the cards: a row of their own under the title was mostly empty.
+   Pulled up by the heading gap and half the title line, and pushed back down by as much, so the cards start where the row did. */
+.pager__head { --rise: calc(var(--heading-gap) + 0.575 * var(--title-size)); display: flex; justify-content: flex-end; height: 30px; margin: calc(-15px - var(--rise)) 0 calc(var(--rise) - 15px); }
+.pager__page { display: grid; grid-template-columns: repeat(var(--per-page), minmax(0, 1fr)); gap: var(--gap); }
+
+/* Interactive viewer: a 2 : 1 board of two square halves, the baselines' video and our mesh on a ground of the
+   video's own grey. Labels sit over the video's four tiles; they never take pointer events from the canvas. */
+/* Smaller type where the prompt has less room: the viewer's full sentences, held to two lines, and a card's half-width strip. */
+.viewer .inputs__prompt, .pager .inputs__prompt { font-size: clamp(13px, 0.9vw, 14.5px); line-height: 1.3; }
+.viewer .inputs__prompt { max-width: none; -webkit-line-clamp: 2; }
+.viewer__board { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 2 / 1; background: #2e2d30; }
+.viewer__half { position: relative; min-width: 0; }
+.viewer__half--ours { background: radial-gradient(circle, #48474a, #2e2d30 75%); box-shadow: -1px 0 0 rgba(255, 255, 255, 0.16); }
+.viewer__labels { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; pointer-events: none; }
+.viewer__label { justify-self: start; align-self: start; margin: 10px 12px; padding: 2px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); color: var(--ink-soft); font-size: clamp(11px, 1.05vw, 14px); font-weight: 600; pointer-events: none; }
+.viewer__label.is-ours { position: absolute; top: 0; left: 0; background: var(--cream); color: var(--ink); letter-spacing: 0.02em; }
+.viewer__canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.viewer__canvas:active { cursor: grabbing; }
+.viewer__status { position: absolute; left: 50%; top: 50%; transform: translateX(-50%); color: rgba(255, 250, 240, 0.72); font-size: 13px; text-align: center; pointer-events: none; }
+.viewer__bar { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; max-width: calc(100% - 16px); padding: 4px 5px 4px 14px; border-radius: 999px; background: rgba(0, 0, 0, 0.6); color: rgba(255, 250, 240, 0.8); font-size: 13px; white-space: nowrap; pointer-events: none; }
+.viewer__key { display: flex; align-items: center; gap: 7px; }
+.viewer__key svg { width: 13px; height: 19.5px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.viewer__key .is-used { fill: var(--cream); stroke: none; }
+.viewer__reset { padding: 2px 12px; border: 1px solid rgba(255, 250, 240, 0.35); border-radius: 999px; background: none; color: inherit; font-size: inherit; pointer-events: auto; transition: background 0.18s ease, color 0.18s ease; }
+.viewer__reset:hover { background: var(--cream); color: var(--ink); }
+
+
+.footer { padding: 26px 0; background: var(--night); color: #d6c7ad; font-size: 13px; }
+.footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.footer .hero__wordmark { color: var(--cream); font-size: 21px; }
+.footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Too narrow for the title and the credits side by side: the credits go under the title, left-aligned. */
+@media (max-width: 1240px) {
+  .hero { flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+  .hero__content { padding-bottom: 22px; }
+  .hero__credits { max-width: 100%; margin-left: 0; padding-left: clamp(28px, 8vw, 170px); padding-right: var(--gutter); text-align: left; }
+  .hero__authors, .hero__affiliations, .hero__links { justify-content: flex-start; }
+  .hero__affiliations > span { white-space: normal; }
+}
+@media (max-width: 720px) {
+  .carousel__arrow { display: none; }
+  .carousel .carousel__main, .viewer .carousel__main, .pager .carousel__main { max-width: none; }
+  .inputs { flex-wrap: wrap; }
+  .inputs__plus { display: none; }
+  .inputs__side { max-width: none; flex-basis: 100%; align-items: flex-start; }
+  .tabs { justify-content: start; }
+  .figure-row { flex-direction: column; }
+  .figure-row .figure { flex: none; width: 100%; }
+  .pager__page { grid-template-columns: minmax(0, 1fr); }
+  .pager__head { height: auto; margin: 0 0 10px; }           /* a narrow title would run into the buttons */
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

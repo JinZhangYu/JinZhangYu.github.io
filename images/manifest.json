@@ -2,12 +2,12 @@
 	"name": "Zhangyu Jin",
 	"icons": [
 		{
-			"src": "/images/favicon-192x192.png?v=fold-2",
+			"src": "/images/favicon-192x192.png?v=fold-3",
 			"sizes": "192x192",
 			"type": "image/png"
 		},
 		{
-			"src": "/images/favicon-512x512.png?v=fold-2",
+			"src": "/images/favicon-512x512.png?v=fold-3",
 			"sizes": "512x512",
 			"type": "image/png"
 		}
