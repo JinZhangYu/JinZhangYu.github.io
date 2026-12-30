@@ -70,6 +70,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .hero__authors sup, .hero__affiliations sup { margin-left: 3px; color: var(--gold-light); font-size: 0.65em; }
 .hero__affiliations { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(16px, 1.5vw, 28px); margin-top: 10px; color: rgba(255, 250, 240, 0.78); font-size: clamp(12px, 0.92vw, 16px); line-height: 1.5; }
 .hero__affiliations > span { white-space: nowrap; }
+.hero__affiliations a:hover { color: rgba(255, 250, 240, 1); text-decoration: underline; text-underline-offset: 5px; }
 .hero__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: clamp(6px, 0.55vw, 10px); margin-top: clamp(14px, 1.15vw, 22px); text-shadow: none; }
 .hero__link { display: inline-flex; align-items: center; gap: clamp(6px, 0.5vw, 9px); min-height: clamp(34px, 2.3vw, 42px); padding: 0 clamp(11px, 1.05vw, 20px); border: 1px solid rgba(230, 213, 181, 0.6); border-radius: 5px; background: rgba(28, 25, 19, 0.55); backdrop-filter: blur(8px); color: var(--cream); font-size: clamp(12.5px, 0.75vw, 14px); font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; transition: background 0.2s ease, border-color 0.2s ease; }
 .hero__link svg { flex: none; width: 1.3em; height: 1.3em; }
