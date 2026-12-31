@@ -33,6 +33,7 @@ Publications
       arXiv preprint, 2026.
     </p>
     <div>
+      <a href="https://arxiv.org/abs/2612.47492" style="background: #28a745; color: white; padding: 4px 8px; text-decoration: none; font-size: 12px; border-radius: 3px; margin-right: 5px;">Paper</a>
       <a href="/projects/Horizon4D/" style="background: #1f77d4; color: white; padding: 4px 8px; text-decoration: none; font-size: 12px; border-radius: 3px;">Project</a>
     </div>
   </div>
